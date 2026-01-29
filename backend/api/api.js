@@ -42,8 +42,8 @@ router.get('/testsql', async (request, response) => {
 });
 router.get('/gettxt',async(request,response)=>{
     try{
-        console.log("+")
-        const txt=await fs.readFile(path.join(__dirname,'../files/txt.txt'));
+ 
+        const txt=await fs.readFile(path.join(__dirname,'../files/txt.txt'),'utf8');
         console.log(txt)
         response.status(200).json({
             result:txt
@@ -53,5 +53,16 @@ router.get('/gettxt',async(request,response)=>{
     }
    
 })
+
+router.post('/writetxt', async (request, response) => {
+  try {
+   let text = request.body;
+    await fs.appendFile(path.join(__dirname, '../files/csapi.txt'), '\n' + JSON.stringify(text), 'utf8');
+    response.status(200).json({ message: 'sikeresen mentve a fájlba.' });
+  } catch (error) {
+    response.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 
 module.exports = router;

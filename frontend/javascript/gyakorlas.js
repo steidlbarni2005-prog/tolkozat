@@ -1,14 +1,18 @@
 
 document.addEventListener('DOMContentLoaded',()=>{
-    getcsapi('api/gettxt')
+   
+    sendMsg();
+    getcsapi('/api/gettxt')
     .then((data)=>{
         console.log(data.result);
     })
     .catch((error)=>{
-        console.log("+dfdfsd"+error)
+        console.log("hipa")
     })
+    
 
 });
+
 const getcsapi = async(url)=>{
     try{
         const response = await fetch(url);
@@ -24,13 +28,30 @@ const postcsapi=async(url,data)=>{
     try{
         const response = await fetch(url,{
             method:'POST',
-            headers:('Constent-Type','application/json'),
-            body:data
+            headers:{'Constent-Type':'application/json'},
+            body:JSON.stringify(data)
         });
         if(!response.ok){
             throw new Error(`post hiba: ${response.status} ${response.statusText}` )
         }
+        return await response.json();
     }catch(error){
         throw new Error( `hipa ${error.message}`)
     }
 }
+
+const sendMsg = async()=>{
+    try{
+
+
+
+        const response = await postcsapi('/api/writetxt',{
+            password: "yee"
+          
+        });
+        console.log (response);
+        
+    }catch(error){
+        console.error('Hiba: ', error);
+    }
+};
