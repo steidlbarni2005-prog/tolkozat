@@ -40,5 +40,18 @@ router.get('/testsql', async (request, response) => {
         });
     }
 });
+router.get('/gettxt',async(request,response)=>{
+    try{
+        console.log("+")
+        const txt=await fs.readFile(path.join(__dirname,'../files/txt.txt'));
+        console.log(txt)
+        response.status(200).json({
+            result:txt
+        })
+    }catch(error){
+        console.log('get hipa '+error)
+    }
+   
+})
 
 module.exports = router;

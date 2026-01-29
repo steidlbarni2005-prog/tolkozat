@@ -27,7 +27,9 @@ app.use(
 router.get('/', (request, response) => {
     response.sendFile(path.join(__dirname, '../frontend/html/index.html'));
 });
-
+router.get('/gyakorlas', (request, response) => {
+    response.sendFile(path.join(__dirname, '../frontend/html/gyakorlas.html'));
+});
 //!API endpoints
 app.use('/', router);
 const endpoints = require('./api/api.js');
